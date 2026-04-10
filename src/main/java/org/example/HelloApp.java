@@ -1,25 +1,25 @@
 package org.example;
 
-
 public class HelloApp {
     public static void main(String[] args) {
 
-        StringBuilder names = new StringBuilder();
-
-        // Check if no arguments are provided
+        // If no arguments, print default message
         if (args.length == 0) {
-            names.append("World");
-        } else {
-            // Enhanced for loop to iterate through arguments
-            for (String name : args) {
-                if (names.length() > 0) {
-                    names.append(", ");
-                }
-                names.append(name);
-            }
+            System.out.println("Hello, World!");
+            return;
         }
 
+        StringBuilder nameBuilder = new StringBuilder();
+
+        // Append all names with delimiter
+        for (String name : args) {
+            nameBuilder.append(name).append(", ");
+        }
+
+        // Remove trailing ", "
+        String names = nameBuilder.substring(0, nameBuilder.length() - 2);
+
         // Display greeting
-        System.out.println("Hello, " + names.toString() + "!");
+        System.out.println("Hello, " + names + "!");
     }
 }
